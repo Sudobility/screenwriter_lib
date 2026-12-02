@@ -5,7 +5,7 @@
     "": {
       "name": "@sudobility/screenwriter_lib",
       "dependencies": {
-        "@sudobility/screenwriter_client": "^0.1.32",
+        "@sudobility/screenwriter_client": "^0.1.33",
         "@sudobility/screenwriter_types": "^0.1.30",
         "@sudobility/writing_core": "^0.1.11",
         "yjs": "~13.6.33",
@@ -80,7 +80,7 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@sudobility/screenwriter_client": ["@sudobility/screenwriter_client@0.1.32", "https://npm.pkg.github.com/download/@sudobility/screenwriter_client/0.1.32/ca4356f5fcb49468c143336ed4d975f39ce84f41", { "dependencies": { "@sudobility/screenwriter_types": "^0.1.28", "@sudobility/writing_core": "^0.1.10", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-lR9WV3AFajNNb0ATtbqiN1efrewVyUVWkqVbDBvwgbKK3DpwNzhUHzhveyEBr6+ouEIZotFG1alLPLDvCgGz+w=="],
+    "@sudobility/screenwriter_client": ["@sudobility/screenwriter_client@0.1.33", "https://npm.pkg.github.com/download/@sudobility/screenwriter_client/0.1.33/5507f76866032be31bb00047ca0971f9b2ed690a", { "dependencies": { "@sudobility/screenwriter_types": "^0.1.30", "@sudobility/writing_core": "^0.1.11", "yjs": "~13.6.33" }, "peerDependencies": { "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-M7lOJbVwpYJ0ACTdZKL/XrjpSKdUakg6i3IJoEpOhBG2iJV6fAo49uUS5c2Pg1lAZg4s99Xa8ODKEjzHZxfAEg=="],
 
     "@sudobility/screenwriter_types": ["@sudobility/screenwriter_types@0.1.30", "https://npm.pkg.github.com/download/@sudobility/screenwriter_types/0.1.30/5dc5c7b4d72fe16ff307962a5c7c93059fc69e43", { "dependencies": { "@sudobility/types": "^1.11.2", "@sudobility/writing_core": "^0.1.11", "lib0": "0.2.117", "zod": "~4.6.5" } }, "sha512-PUfSstK2+r6d8KD7Zl+qJPpX0umuKzh0jAcob3VZjnxnKFBG4XzWdRxxPjthjUIdzlr6MUcoDRcDTpaB6x5YsA=="],
 
