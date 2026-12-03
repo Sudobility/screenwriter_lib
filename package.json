@@ -1,6 +1,6 @@
 {
   "name": "@sudobility/screenwriter_lib",
-  "version": "0.1.33",
+  "version": "0.1.34",
   "description": "Business logic for Fadewright: stores, document session with per-user undo and epoch rebase, ports",
   "type": "module",
   "main": "./dist/index.js",
@@ -26,8 +26,8 @@
   ],
   "dependencies": {
     "@sudobility/screenwriter_client": "^0.1.33",
-    "@sudobility/screenwriter_types": "^0.1.30",
-    "@sudobility/writing_core": "^0.1.11",
+    "@sudobility/screenwriter_types": "^0.1.31",
+    "@sudobility/writing_core": "^0.1.12",
     "yjs": "~13.6.33"
   },
   "peerDependencies": {

@@ -16,3 +16,4 @@ export * from "./location-images";
 export * from "./prop-images";
 export * from "./production-images";
 export * from "./react";
+export * from "./editor";
