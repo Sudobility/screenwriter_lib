@@ -24,8 +24,14 @@ export default defineConfig({
       // `yjs` in particular MUST stay external: bundling it would create a second Yjs instance,
       // breaking Y.Doc interop with every other consumer of the same document.
       external: [
-        "react",
-        "react-dom",
+        // Externalize react/react-dom AND all their subpaths. An exact "react"
+        // string leaves the automatic JSX runtime (react/jsx-runtime,
+        // react/jsx-dev-runtime) bundled into the output; under Metro that
+        // inlined runtime calls `__require("react")`, which Metro cannot resolve
+        // ("Unknown named module: react"). The web app never hits this because
+        // Vite reads this package's source, not its dist.
+        /^react(\/|$)/,
+        /^react-dom(\/|$)/,
         "zustand",
         "@tanstack/react-query",
         "@sudobility/screenwriter_client",
