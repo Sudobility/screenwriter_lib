@@ -17,6 +17,17 @@ export function useAuth() {
   return { status: s.status, user: s.user, me: s.me, error: s.error, signIn: s.signIn, signOut: s.signOut };
 }
 
+/**
+ * The selected entity (workspace) id plus a setter that persists through the injected storage port — so the
+ * UI switches workspaces without ever touching `localStorage`/`AsyncStorage` itself.
+ */
+export function useSelectedEntity() {
+  const { stores } = useScreenwriter();
+  const entityId = useStore(stores.selectedEntity, (s) => s.entityId);
+  const setEntityId = useStore(stores.selectedEntity, (s) => s.setEntityId);
+  return { entityId, setEntityId };
+}
+
 /** Projects of the personal workspace. Loads once when a user is signed in. */
 export function useProjects() {
   const { stores } = useScreenwriter();

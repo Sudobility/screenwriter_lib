@@ -1,6 +1,7 @@
 // Editor-domain business logic, extracted from screenwriter_app/src/util. Operates on the writing_core
 // `ScriptEditorHost` document model (no editor UI). Re-exported from the package barrel.
 export * from "./ai-script";
+export * from "./ai-inputs";
 export * from "./beats";
 export * from "./beat-templates";
 export * from "./character-lines";

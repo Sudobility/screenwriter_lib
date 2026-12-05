@@ -9,6 +9,7 @@ export * from "./stores";
 export * from "./session";
 export * from "./flows/import-export";
 export * from "./flows/ai";
+export * from "./flows/ai-actions";
 export * from "./flows/api-keys";
 export * from "./screenwriter";
 export * from "./character-images";

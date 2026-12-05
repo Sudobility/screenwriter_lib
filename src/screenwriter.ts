@@ -21,6 +21,11 @@ import {
   type TemplatesStore,
 } from "./stores/templates-store";
 import {
+  createSelectedEntityStore,
+  type SelectedEntityPort,
+  type SelectedEntityStore,
+} from "./stores/selected-entity-store";
+import {
   colorForUid,
   openDocumentSession,
   type OpenSessionOptions,
@@ -49,8 +54,17 @@ export interface ScreenwriterConfig {
   sync?: Partial<Omit<SyncClientOptions, "url" | "getToken">>;
   /** Defaults for `openDocumentSession`. */
   session?: OpenSessionOptions;
-  /** Current selected entity id for app project CRUD; omitted by integrations that remain personal-only. */
+  /**
+   * Current selected entity id for app project CRUD; omitted by integrations that remain personal-only.
+   * @deprecated Prefer `selectedEntity` (a read/write port), which also lets the UI change the selection
+   * without touching a storage API. If both are given, `selectedEntity` wins.
+   */
   getSelectedEntityId?: () => string | null;
+  /**
+   * Persistence port for the selected entity (workspace) id — read and written through `stores.selectedEntity`
+   * and `useSelectedEntity()`. Omitted by integrations that remain personal-only.
+   */
+  selectedEntity?: SelectedEntityPort;
 }
 
 export interface Screenwriter {
@@ -73,6 +87,7 @@ export interface Screenwriter {
     projects: ProjectsStore;
     documents: DocumentsStore;
     templates: TemplatesStore;
+    selectedEntity: SelectedEntityStore;
   };
   /**
    * Open a document. One live session per document: concurrent opens share it (reference counted), and the
@@ -89,11 +104,19 @@ export interface Screenwriter {
 /** Wires the injected ports into the client, sync client, stores and session factory. */
 export function createScreenwriter(config: ScreenwriterConfig): Screenwriter {
   const { network, baseUrl, auth, offline } = config;
+  // One source of truth for the selected entity: a store over the injected port (or the legacy read-only
+  // `getSelectedEntityId`, wrapped). The client and project store both read it, so a UI write propagates.
+  const entityPort: SelectedEntityPort =
+    config.selectedEntity ?? {
+      get: () => config.getSelectedEntityId?.() ?? null,
+      set: () => {},
+    };
+  const selectedEntity = createSelectedEntityStore(entityPort);
   const client = new ScreenwriterClient({
     network,
     baseUrl,
     getToken: (f) => auth.getToken(f),
-    getSelectedEntityId: config.getSelectedEntityId,
+    getSelectedEntityId: () => selectedEntity.getState().entityId,
   });
   const sync = new SyncClient({
     ...config.sync,
@@ -107,7 +130,7 @@ export function createScreenwriter(config: ScreenwriterConfig): Screenwriter {
     return me.personalEntityId;
   };
   const getProjectEntityId = async () =>
-    config.getSelectedEntityId?.() ?? (await getPersonalEntityId());
+    selectedEntity.getState().entityId ?? (await getPersonalEntityId());
   const projects = createProjectsStore(client, getProjectEntityId);
   const documents = createDocumentsStore(client);
   const templates = createTemplatesStore(client);
@@ -164,7 +187,7 @@ export function createScreenwriter(config: ScreenwriterConfig): Screenwriter {
     createAi: (documentId, options) =>
       createAiFlow(client, documentId, options),
     createApiKeys: () => createApiKeysFlow(client, getPersonalEntityId),
-    stores: { auth: authStore.store, projects, documents, templates },
+    stores: { auth: authStore.store, projects, documents, templates, selectedEntity },
 
     openDocumentSession(documentId, options) {
       let entry = open.get(documentId);
